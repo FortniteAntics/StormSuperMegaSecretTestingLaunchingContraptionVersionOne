@@ -1,0 +1,18 @@
+﻿<Page x:Class="StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Pages.LauncherSunset"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="LauncherSunset">
+
+    <StackPanel Margin="100,0,100,0" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Image Source="/Content/UI/Storm_L_Grey.png" Height="50" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,0,15"/>
+        <TextBlock Text="We're sorry!&#x0a;This launcher has been deprecated." TextAlignment="Center" Style="{StaticResource FontBurbankSmallBold}" FontSize="20" Foreground="White" HorizontalAlignment="Center"/>
+        <TextBlock Text="In order to keep playing Storm, please download the latest launcher in our Discord server or on our website." TextWrapping="WrapWithOverflow" TextAlignment="Center" FontSize="15" Foreground="#e0e0e0" HorizontalAlignment="Center" Margin="0,5,0,20"/>
+
+        <Button Width="160" Height="40" Content="Shut Down" FontSize="14" Foreground="White" Click="ShutdownApp"/>
+    </StackPanel>
+</Page>

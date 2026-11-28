@@ -1,0 +1,31 @@
+﻿<Page x:Class="StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Pages.Loading"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Loading">
+
+    <StackPanel Name="LoadingStackPanel" Margin="100,0,100,0" VerticalAlignment="Center" HorizontalAlignment="Center" Opacity="0">
+        <StackPanel.RenderTransform>
+            <TranslateTransform x:Name="LoadingTranslate"/>
+        </StackPanel.RenderTransform>
+        
+        <Image Name="StormIcon" Source="/Content/UI/Storm_L_Grey.png" Height="50" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,0,20" Visibility="Visible" HorizontalAlignment="Center"/>
+        <Grid HorizontalAlignment="Center">
+            <!--<Image x:Name="LoadingWheel" Source="/Content/UI/loading.png" Width="35" Height="35" HorizontalAlignment="Left"
+       RenderTransformOrigin="0.5,0.5">
+                <Image.RenderTransform>
+                    <RotateTransform x:Name="SpinnerRotate" />
+                </Image.RenderTransform>
+            </Image>-->
+
+            <StackPanel Margin="0,0,0,0">
+                <TextBlock Name="HeaderTextBlock" Text="Welcome back, isaac" TextAlignment="Center" Style="{StaticResource FontBurbankSmallBold}" FontSize="20" Foreground="White" HorizontalAlignment="Center"/>
+                <TextBlock Name="DescriptionTextBlock" Text="Loading account information, please wait..." TextWrapping="WrapWithOverflow" TextAlignment="Center" FontSize="15" Foreground="#e0e0e0" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</Page>
