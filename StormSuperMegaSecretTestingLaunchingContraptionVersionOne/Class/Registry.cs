@@ -18,7 +18,7 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                         object value = key.GetValue(keyPath);
                         if (value != null)
                         {
-                            Logger.Log($"[Registry] Retrieved {keyPath}!");
+                            Logger.Log($"[Registry] Found requested key '{keyPath}'");
                             return value.ToString();
                         }
 

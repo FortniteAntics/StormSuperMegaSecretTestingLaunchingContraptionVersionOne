@@ -12,21 +12,21 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Models
         public class OAuthTokenModel
         {
             [JsonProperty(Required = Required.Always)]
-            public string? access_token { get; set; }
+            public string access_token { get; set; }
             public string? account_id { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? client_id { get; set; }
+            public string client_id { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? client_service { get; set; }
+            public string client_service { get; set; }
             public string? displayName { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public DateTime? expires_at { get; set; }
+            public DateTime expires_at { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public int? expires_in { get; set; }
+            public int expires_in { get; set; }
 
             public int? refresh_expires { get; set; }
             public DateTime? refresh_expires_at { get; set; }
@@ -37,37 +37,50 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Models
         public class OAuthVerifyModel
         {
             [JsonProperty(Required = Required.Always)]
-            public string? account_id { get; set; }
+            public string account_id { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? client_service { get; set; }
+            public string client_service { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? client_id { get; set; }
+            public string client_id { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public int? expires_in { get; set; }
+            public int expires_in { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public DateTime? expires_at { get; set; }
+            public DateTime expires_at { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? display_name { get; set; }
+            public string display_name { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? token { get; set; }
+            public string token { get; set; }
         }
+
+        public class ExchangeResponse 
+        {
+            [JsonProperty(Required = Required.Always)]
+            public string code { get; set; }
+
+            [JsonProperty(Required = Required.Always)]
+            public int expiresInSeconds { get; set; }
+
+            [JsonProperty(Required = Required.Always)]
+            public string creatingClientId { get; set; }
+        }
+
 
         public class AccountModel
         {
             [JsonProperty(Required = Required.Always)]
-            public string? id { get; set; }
+            public string id { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? email { get; set; }
+            public string email { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public string? displayName { get; set; }
+            public string displayName { get; set; }
 
             public string? name { get; set; }
             public string? lastName { get; set; }
@@ -75,7 +88,7 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Models
             public DateTime? lastLogin { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public int? numberOfDisplayNameChanges { get; set; }
+            public int numberOfDisplayNameChanges { get; set; }
 
             public string? ageGroup { get; set; }
             public bool? headless { get; set; }
@@ -83,7 +96,7 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Models
             public string? preferredLanguage { get; set; }
 
             [JsonProperty(Required = Required.Always)]
-            public bool? canUpdateDisplayName { get; set; }
+            public bool canUpdateDisplayName { get; set; }
 
             public bool? tfaEnabled { get; set; }
             public bool? emailVerified { get; set; }
@@ -96,7 +109,7 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Models
         public class AccountMetadataModel
         {
             [JsonProperty(Required = Required.Always)]
-            public string? userAvatar { get; set; }
+            public string userAvatar { get; set; }
             public string? equipped_character { get; set; }
             public string? character_rarity { get; set; }
             public int? book_level { get; set; }

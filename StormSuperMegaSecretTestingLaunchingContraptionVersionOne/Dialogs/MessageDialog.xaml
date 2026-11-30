@@ -18,7 +18,10 @@
                 <TextBlock Name="HeaderTextBlock" Text="Header" Style="{StaticResource FontBurbankSmallBold}" FontSize="24" Foreground="#fff" TextWrapping="Wrap"/>
                 <TextBlock Name="DescriptionTextBlock" Text="Description goes here." FontSize="16" Foreground="#e0e0e0" TextWrapping="Wrap" Margin="0,8,0,25"/>
 
-                <Button Name="ConfirmButton" Content="Ok" HorizontalAlignment="Right" MinWidth="120" Height="35" FontSize="14" Foreground="#fff" IsDefault="True" IsCancel="True" Click="ConfirmButton_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Name="CancelButton" Content="No" MinWidth="120" Height="35" FontSize="14" Foreground="#fff" Margin="0,0,10,0" Visibility="Collapsed" Click="CancelButton_Click"/>
+                    <Button Name="ConfirmButton" Content="Ok" MinWidth="120" Height="35" FontSize="14" Foreground="#fff" IsDefault="True" IsCancel="True" Click="ConfirmButton_Click"/>
+                </StackPanel>
             </StackPanel>
         </Border>
     </Grid>

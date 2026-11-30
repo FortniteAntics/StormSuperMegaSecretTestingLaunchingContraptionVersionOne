@@ -1,15 +1,14 @@
 ﻿using System.Text;
 using System.Windows;
 using StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class;
+using StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Pages;
 
 namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne
 {
-    // storing my ideas for the launcher here.
-    // - Do some kind of check to see if it's deprecated or not. We know this launcher will never be permanent so might aswell plan it's funeral in advance.
-    // Have an intro animation rather than loading, I don't know I pictured it and thought it'd be cool
-
     public partial class MainWindow : Window
     {
+        private bool _closingSettings;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -34,6 +33,29 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne
         private void Window_Drag(object sender, RoutedEventArgs e)
         {
             this.DragMove();
+        }
+
+        private async void Settings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_closingSettings)
+                return;
+
+            if (Overlays.Content is Settings settings)
+            {
+                _closingSettings = true;
+
+                await settings.CloseSettings();
+
+                Overlays.Content = null;
+                while (Overlays.CanGoBack)
+                    Overlays.RemoveBackEntry();
+
+                _closingSettings = false;
+            }
+            else
+            {
+                Overlays.Navigate(new Pages.Settings());
+            }
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,32 +23,48 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
 
     class Animations
     {
-        public static Task FadeOut(UIElement element, double durationSeconds = 0.5)
+        private static readonly ConditionalWeakTable<DependencyObject, Dictionary<DependencyProperty, (AnimationTimeline Animation, TaskCompletionSource<bool> Tcs)>> _running = new();
+
+        private static Task Run(IAnimatable target, DependencyProperty property, AnimationTimeline animation, Action setFinalValue)
         {
+            var map = _running.GetOrCreateValue((DependencyObject)target);
             var tcs = new TaskCompletionSource<bool>();
 
+            if (map.TryGetValue(property, out var previous))
+                previous.Tcs.TrySetResult(false);
+
+            map[property] = (animation, tcs);
+
+            animation.Completed += (s, e) =>
+            {
+                if (!map.TryGetValue(property, out var current) || current.Animation != animation)
+                    return;
+
+                map.Remove(property);
+                target.BeginAnimation(property, null);
+                setFinalValue();
+                tcs.TrySetResult(true);
+            };
+
+            target.BeginAnimation(property, animation);
+            return tcs.Task;
+        }
+
+        public static Task FadeOut(UIElement element, double durationSeconds = 0.5, bool fromCurrent = false)
+        {
             var animation = new DoubleAnimation
             {
-                From = 1,
+                From = fromCurrent ? null : 1.0,
                 To = 0,
                 Duration = TimeSpan.FromSeconds(durationSeconds),
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                element.BeginAnimation(UIElement.OpacityProperty, null);
-                element.Opacity = 0;
-                tcs.SetResult(true);
-            };
-            element.BeginAnimation(UIElement.OpacityProperty, animation);
 
-            return tcs.Task;
+            return Run(element, UIElement.OpacityProperty, animation, () => element.Opacity = 0);
         }
 
         public static Task FadeIn(UIElement element, double durationSeconds = 0.5)
         {
-            var tcs = new TaskCompletionSource<bool>();
-
             var animation = new DoubleAnimation
             {
                 From = 0,
@@ -54,20 +72,12 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                 Duration = TimeSpan.FromSeconds(durationSeconds),
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                element.BeginAnimation(UIElement.OpacityProperty, null);
-                element.Opacity = 1;
-                tcs.SetResult(true);
-            };
-            element.BeginAnimation(UIElement.OpacityProperty, animation);
 
-            return tcs.Task;
+            return Run(element, UIElement.OpacityProperty, animation, () => element.Opacity = 1);
         }
 
         public static Task AnimateMargin(FrameworkElement element, Thickness from, Thickness to, double duration, double acceleration = 0.0, double deceleration = 0.0, EasingFunctionBase? easingFunction = null)
         {
-            var tcs = new TaskCompletionSource<bool>();
             var animation = new ThicknessAnimation
             {
                 From = from,
@@ -78,19 +88,12 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                 EasingFunction = easingFunction,
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                element.BeginAnimation(FrameworkElement.MarginProperty, null);
-                element.Margin = to;
-                tcs.SetResult(true);
-            };
-            element.BeginAnimation(FrameworkElement.MarginProperty, animation);
-            return tcs.Task;
+
+            return Run(element, FrameworkElement.MarginProperty, animation, () => element.Margin = to);
         }
 
         public static Task AnimateHeight(Border element, double from, double to, double duration, double acceleration = 0.0, double deceleration = 0.0, EasingFunctionBase? easingFunction = null)
         {
-            var tcs = new TaskCompletionSource<bool>();
             var animation = new DoubleAnimation
             {
                 From = from,
@@ -101,19 +104,12 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                 EasingFunction = easingFunction,
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                element.BeginAnimation(Border.HeightProperty, null);
-                element.Height = to;
-                tcs.SetResult(true);
-            };
-            element.BeginAnimation(Border.HeightProperty, animation);
-            return tcs.Task;
+
+            return Run(element, Border.HeightProperty, animation, () => element.Height = to);
         }
 
         public static Task AnimateTranslateX(TranslateTransform transform, double from, double to, double duration, double acceleration = 0.0, double deceleration = 0.0, EasingFunctionBase? easingFunction = null)
         {
-            var tcs = new TaskCompletionSource<bool>();
             var animation = new DoubleAnimation
             {
                 From = from,
@@ -124,19 +120,12 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                 EasingFunction = easingFunction,
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                transform.BeginAnimation(TranslateTransform.XProperty, null);
-                transform.X = to;
-                tcs.SetResult(true);
-            };
-            transform.BeginAnimation(TranslateTransform.XProperty, animation);
-            return tcs.Task;
+
+            return Run(transform, TranslateTransform.XProperty, animation, () => transform.X = to);
         }
 
         public static Task AnimateTranslateY(TranslateTransform transform, double from, double to, double duration, double acceleration = 0.0, double deceleration = 0.0, EasingFunctionBase? easingFunction = null)
         {
-            var tcs = new TaskCompletionSource<bool>();
             var animation = new DoubleAnimation
             {
                 From = from,
@@ -147,14 +136,8 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
                 EasingFunction = easingFunction,
                 FillBehavior = FillBehavior.HoldEnd
             };
-            animation.Completed += (s, e) =>
-            {
-                transform.BeginAnimation(TranslateTransform.YProperty, null);
-                transform.Y = to;
-                tcs.SetResult(true);
-            };
-            transform.BeginAnimation(TranslateTransform.YProperty, animation);
-            return tcs.Task;
+
+            return Run(transform, TranslateTransform.YProperty, animation, () => transform.Y = to);
         }
 
         public static void AnimateRotateInfinitely(RotateTransform transform, double durationPerTurn, bool clockwise = true)

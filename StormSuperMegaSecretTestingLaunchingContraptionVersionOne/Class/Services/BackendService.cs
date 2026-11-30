@@ -42,6 +42,32 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Servic
 
             return await SendAsync<AccountModel>(request, "Account data");
         }
+
+        public static async Task<ExchangeResponse> GetExchangeCode(string accessToken)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{AccountServiceUrl}/api/oauth/exchange");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+            return await SendAsync<ExchangeResponse>(request, "Exchange code");
+        }
+
+        public static async Task KillSession(string accessToken, string tokenToKill)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Delete, $"{AccountServiceUrl}/api/oauth/sessions/kill/{tokenToKill}");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+            await SendAsync(request, "Kill session");
+        }
+
+        public static async Task<LightswitchReponse> GetLightswitchForService(string accessToken, string service)
+        {
+            Logger.Log($"[App] Getting lightswitch status for service {service}");
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{LightswitchServiceUrl}/{service}/status");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+            return await SendAsync<LightswitchReponse>(request, "Lightswitch");
+        }
+
         public static async Task<AccountMetadataModel> GetAccountMetadata(string accessToken, string accountId)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, $"{AccountServiceUrl}/api/public/account/metadata/{accountId}");
@@ -70,6 +96,7 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class.Servic
 
         private static async Task<string> SendAsync(HttpRequestMessage request, string context)
         {
+            Logger.Log($"[HTTP] Sending request to {request.RequestUri}");
             HttpResponseMessage response;
             try
             {

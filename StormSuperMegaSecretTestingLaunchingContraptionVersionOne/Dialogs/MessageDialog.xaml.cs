@@ -12,15 +12,25 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Dialogs
         // stops them from spamming the dialog and opening multiple at once
         private static readonly SemaphoreSlim _queue = new(1, 1);
 
-        private readonly TaskCompletionSource _closed = new();
+        private readonly TaskCompletionSource<bool> _closed = new();
 
-        private MessageDialog(string header, string description, string buttonText)
+        private MessageDialog(string header, string description, string buttonText, string? cancelText = null)
         {
             InitializeComponent();
 
             HeaderTextBlock.Text = header;
             DescriptionTextBlock.Text = description;
             ConfirmButton.Content = buttonText;
+
+            if (cancelText != null)
+            {
+                CancelButton.Content = cancelText;
+                CancelButton.Visibility = Visibility.Visible;
+
+                // escape means "no" when there's a no button
+                ConfirmButton.IsCancel = false;
+                CancelButton.IsCancel = true;
+            }
 
             Loaded += async (s, e) =>
             {
@@ -31,23 +41,35 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Dialogs
 
         public static async Task Show(string header, string description, string buttonText = "Ok")
         {
+            await ShowInternal(new MessageDialog(header, description, buttonText));
+        }
+
+        /// <summary>Shows a dialog with two buttons. Returns true if the user picked yes, false if they picked no or pressed escape.</summary>
+        public static Task<bool> ShowYesNo(string header, string description, string yesText = "Yes", string noText = "No")
+        {
+            return ShowInternal(new MessageDialog(header, description, yesText, noText));
+        }
+
+        private static async Task<bool> ShowInternal(MessageDialog dialog)
+        {
             if (Application.Current.MainWindow is not MainWindow mainWindow)
-                return;
+                return false;
 
             await _queue.WaitAsync();
             try
             {
                 var previousFocus = Keyboard.FocusedElement;
 
-                var dialog = new MessageDialog(header, description, buttonText);
                 mainWindow.DialogHost.Children.Add(dialog);
 
-                await dialog._closed.Task;
+                bool result = await dialog._closed.Task;
 
                 await Animations.FadeOut(dialog, 0.15);
                 mainWindow.DialogHost.Children.Remove(dialog);
 
                 previousFocus?.Focus();
+
+                return result;
             }
             finally
             {
@@ -55,10 +77,15 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Dialogs
             }
         }
 
-        private void ConfirmButton_Click(object sender, RoutedEventArgs e)
+        private void ConfirmButton_Click(object sender, RoutedEventArgs e) => Close(true);
+
+        private void CancelButton_Click(object sender, RoutedEventArgs e) => Close(false);
+
+        private void Close(bool result)
         {
             ConfirmButton.IsEnabled = false;
-            _closed.TrySetResult();
+            CancelButton.IsEnabled = false;
+            _closed.TrySetResult(result);
         }
     }
 }

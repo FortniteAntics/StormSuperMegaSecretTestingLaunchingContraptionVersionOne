@@ -8,7 +8,7 @@
       d:DesignHeight="550" d:DesignWidth="800"
       Title="HomeScreen">
 
-    <StackPanel Margin="35,75,35,40" x:Name="HomeStackPanel">
+    <StackPanel Margin="35,65,35,40" x:Name="HomeStackPanel">
         <StackPanel.RenderTransform>
             <TranslateTransform x:Name="HomeTranslate"/>
         </StackPanel.RenderTransform>
@@ -61,7 +61,7 @@
                     <TextBlock Style="{StaticResource FontBurbankSmallBold}" FontSize="16" Text="Currently imported: 2.5" Foreground="White" HorizontalAlignment="Left"/>
                     <TextBlock FontSize="14" Foreground="#e0e0e0" Margin="0,5,0,0" HorizontalAlignment="Left">
                     <Run Text="Beta Servers: "/>
-                    <Run Text="Online" Style="{StaticResource FontBurbankSmallBoldRun}" Foreground="#27ea00"/>
+                    <Run Name="LightswitchStatus" Text="Offline" Style="{StaticResource FontBurbankSmallBoldRun}" Foreground="#b20606"/>
                     </TextBlock>
                 </StackPanel>
 

@@ -60,8 +60,7 @@
         <Border Background="#0a0a0a" Opacity="0"/>
 
         <Frame Name="Navigation" NavigationUIVisibility="Hidden" Margin="0,0,0,0"/>
-
-        <!-- MessageDialogs get added here, above the page but below the title bar -->
+        <Frame Name="Overlays" NavigationUIVisibility="Hidden" Margin="0,0,0,0"/>
         <Grid Name="DialogHost"/>
         
         <Border Height="35" VerticalAlignment="Top" BorderThickness="0,0,0,1" MouseLeftButtonDown="Window_Drag">
@@ -76,6 +75,10 @@
                 </StackPanel>
                 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="3">
+                    <Button Width="30" Height="22" Style="{StaticResource Transparent}" Click="Settings_Click" Margin="0,2,25,0">
+                        <Image Source="/Content/UI/Gear.png" Margin="3"/>
+                    </Button>
+                    
                     <Button Width="30" Height="22" Style="{StaticResource WindowButton}" Click="Minimize_Click">
                         <Image Source="/Content/UI/Window/Minimize.PNG"/>
                     </Button>

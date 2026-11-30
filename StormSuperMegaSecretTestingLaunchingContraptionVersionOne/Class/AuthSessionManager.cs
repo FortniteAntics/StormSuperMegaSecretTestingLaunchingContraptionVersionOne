@@ -39,6 +39,19 @@ namespace StormSuperMegaSecretTestingLaunchingContraptionVersionOne.Class
             }
         }
 
+        public static async Task SignOutAsync()
+        {
+            var session = Current;
+            EndSession();
+            Registry.DeleteKey("SessionRefreshToken");
+
+            if (session != null)
+            {
+                try { await BackendService.KillSession(session.LoginSession.access_token, session.LoginSession.access_token); } 
+                catch (Exception ex) { Logger.Log($"[Auth] Failed to kill session on backend, reason is: {ex.Message}. continuing anyway."); }
+            }
+        }
+
         public static void EndSession()
         {
             var session = Current;
